@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UX/UI PORTFOLIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Allura&family=Bodoni+Moda:opsz,wght@6..96,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cursor.css?v=9">
+  <link rel="stylesheet" href="css/peel.css">
+  <link rel="stylesheet" href="css/pond.css">
+  <link rel="stylesheet" href="css/skip.css?v=3">
+  <link rel="stylesheet" href="css/zen.css?v=10">
+  <script>
+    /* 처음 열거나 새로고침할 때만 물수제비. 갤러리에서 돌아올 때, 특정 섹션 주소, 움직임 줄이기 설정에서는 생략 */
+    (() => {
+      let seen = false;
+      try { seen = sessionStorage.getItem('intro-seen') === '1'; } catch { /* 저장이 막힌 브라우저 */ }
+      const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+      const section = location.hash && location.hash !== '#home';
+      if (section || (seen && !reload) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const root = document.documentElement;
+      history.scrollRestoration = 'manual';
+      root.classList.add('skip-on', 'skip-wait');
+      window.skipGuard = setTimeout(() => root.classList.remove('skip-on', 'skip-wait'), 8000);
+    })();
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="header__logo" href="#home">UX/UI PORTFOLIO</a>
+      <nav class="header__nav" aria-label="주요 메뉴">
+        <ul class="header__list">
+        <li class="header__item"><a class="header__link" href="#home">Home</a></li>
+        <li class="header__item"><a class="header__link" href="#about">About</a></li>
+        <li class="header__item"><a class="header__link" href="#projects">Projects</a></li>
+        <li class="header__item"><a class="header__link" href="#gallery">UI Gallery</a></li>
+        <li class="header__item"><a class="header__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <p class="hero__name" lang="en">Cha Sae Byeol</p>
+      <h1 class="hero__title" id="hero-title" lang="en">Here to bring <em class="hero__accent">value</em><br>to light and find <em class="hero__accent">balance.</em></h1>
+      <p class="hero__lead">나는 가치를 빛내고, 균형을 찾는 디자이너입니다.</p>
+      <div class="ring" data-ring>
+        <ul class="ring__list">
+          <li class="ring__card"><img src="assets/work/01-cart.jpg" alt="장바구니 UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/02-car-app.jpg" alt="차량 대시보드 앱 UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/03-boarding-pass.jpg" alt="탑승권(보딩패스) UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/04-happyorder.jpg" alt="해피오더 리디자인 UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/05-fitness.jpg" alt="운동 기록 UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/06-music.jpg" alt="뮤직 플레이어 UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/07-social.jpg" alt="소셜 미디어 UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/08-countdown.jpg" alt="카운트다운 UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/09-car-dashboard.jpg" alt="차량 대시보드 UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/10-home-monitoring.jpg" alt="홈 모니터링 대시보드 UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/11-testimonial.jpg" alt="후기 UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/12-404.jpg" alt="404 페이지 UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/13-make-landing.jpg" alt="메이크 랜딩 UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/14-receipt.jpg" alt="구매 영수증 UI 작업" width="900" height="844" draggable="false"></li>
+          <li class="ring__card"><img src="assets/work/15-date-picker.jpg" alt="날짜 선택 UI 작업" width="900" height="844" draggable="false"></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 class="section__title" id="about-title">About</h2>
+      <p class="about__lead">디자인에서 심미성과 기능성의 균형을 중요하게 생각합니다. 서비스가 전달하고자 하는 가치와 사용자가 <br class="wide">필요로 하는 경험을 이해하고, 그 사이에서 적절한 균형을 찾아가는 디자인을 지향합니다.</p>
+      <h3 class="about__heading"><img src="assets/strength.svg" alt="강점" width="109" height="33"></h3>
+      <div class="about__body">
+      <figure class="about__object">
+        <img class="about__stone" src="assets/rock/tower.webp?v=3" alt="" width="620" height="1240" loading="lazy" draggable="false">
+      </figure>
+      <ol class="about__list">
+        <li class="strength">
+          <h4 class="strength__title">분위기를 설계하는 감각</h4>
+          <p class="strength__text">다양한 레퍼런스에서 원하는 분위기를 구분하고, 어울리는 <br class="wide">글꼴·색상·이미지·배치를 찾아 조합합니다.</p>
+          <span class="strength__number">01</span>
+        </li>
+        <li class="strength">
+          <h4 class="strength__title">고객의 관점에서 정보를 구성하는 기획력</h4>
+          <p class="strength__text">이커머스를 운영하며 고객이 무엇을 궁금해하고 어떤 요소를 <br class="wide">고려해 구매를 결정하는지 경험했습니다. 이를 바탕으로 <br class="wide">사용자의 의사결정을 돕는 경험을 설계합니다.</p>
+          <span class="strength__number">02</span>
+        </li>
+        <li class="strength">
+          <h4 class="strength__title">리서치로 차별점을 찾아내는 집요함</h4>
+          <p class="strength__text">서비스가 내세우는 핵심 가치가 실제 경험에서도 <br class="wide">느껴지는지 살펴봅니다.</p>
+          <span class="strength__number">03</span>
+        </li>
+      </ol>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <h2 class="section__title" id="projects-title">Projects</h2>
+      <ul class="projects__list">
+          <li>
+            <article class="project">
+              <div class="project__image" aria-hidden="true"></div>
+              <h3 class="project__title">Pass Order</h3>
+              <p class="project__type">앱 UX/UI 개선</p>
+              <p class="project__text">이동 시간과 음료 준비 시간을 고려해 <br class="wide">도착에 맞춰 픽업하는 흐름을 <br class="wide">기획했습니다.</p>
+            </article>
+          </li>
+          <li>
+            <article class="project">
+              <div class="project__image" aria-hidden="true"></div>
+              <h3 class="project__title">HALDEN</h3>
+              <p class="project__type">주얼리 쇼핑몰 · 기획 중</p>
+              <p class="project__text">착용 사진과 크기 정보로 실제 착용감을 <br class="wide">가늠할 수 있도록 기획하고 있습니다.</p>
+            </article>
+          </li>
+          <li>
+            <article class="project">
+              <div class="project__image" aria-hidden="true"></div>
+              <h3 class="project__title">MMCA</h3>
+              <p class="project__type">국립현대미술관 리뉴얼 · 기획 중</p>
+              <p class="project__text">전시 이미지와 장소, 기간을 한눈에 <br class="wide">비교하는 웹사이트를 기획하고 <br class="wide">있습니다.</p>
+            </article>
+          </li>
+      </ul>
+    </section>
+
+    <section class="gallery-preview" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-preview__heading">
+        <h2 class="section__title" id="gallery-title">UI Gallery</h2>
+        <a class="gallery-preview__more" href="gallery.html">갤러리에서 보기</a>
+      </div>
+      <p class="film-hint">필름을 눌러 벗겨보세요.</p>
+      <ul class="gallery-preview__list" data-slider>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/01-cart.jpg" alt="장바구니" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/02-car-app.jpg" alt="차량 대시보드 앱" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/03-boarding-pass.jpg" alt="탑승권(보딩패스)" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/04-happyorder.jpg" alt="해피오더 리디자인" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/05-fitness.jpg" alt="운동 기록" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/06-music.jpg" alt="뮤직 플레이어" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/07-social.jpg" alt="소셜 미디어" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/08-countdown.jpg" alt="카운트다운" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/09-car-dashboard.jpg" alt="차량 대시보드" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/10-home-monitoring.jpg" alt="홈 모니터링 대시보드" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/11-testimonial.jpg" alt="후기" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/12-404.jpg" alt="404 페이지" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/13-make-landing.jpg" alt="메이크 랜딩" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/14-receipt.jpg" alt="구매 영수증" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+        <li class="gallery-preview__item">
+          <a class="pick" href="gallery.html" draggable="false">
+            <img class="pick__image" src="assets/work/15-date-picker.jpg" alt="날짜 선택" width="900" height="844" loading="lazy" draggable="false">
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <h2 class="contact__title">Contact</h2>
+    <ul class="contact__list" lang="en">
+      <li class="contact__item">
+        <p class="contact__label">Email</p>
+        <a class="contact__link" href="mailto:digk2002@naver.com">digk2002@naver.com</a>
+      </li>
+      <!-- 주소가 정해지면 span을 <a class="contact__link" href="주소">로 바꾸기 -->
+      <li class="contact__item">
+        <p class="contact__label">Instagram</p>
+        <span class="contact__link">Instagram</span>
+      </li>
+      <li class="contact__item">
+        <p class="contact__label">Figma</p>
+        <span class="contact__link">Figma</span>
+      </li>
+    </ul>
+    <div class="contact__bottom" lang="en">
+      <p>© 2026 Saebyeol Cha</p>
+      <a class="contact__top" href="#home">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script src="js/pond.js"></script>
+  <script src="js/stone.js"></script>
+  <script src="js/skip.js?v=2"></script>
+  <script src="js/peel.js"></script>
+</body>
+</html>

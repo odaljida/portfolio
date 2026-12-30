@@ -1,0 +1,52 @@
+/* 처음 열 때 나오는 물수제비 (js/skip.js와 짝) */
+.skip-on { overflow: hidden; }
+.skip {
+  position: fixed; inset: 0; z-index: 200; overflow: hidden;
+  background: #fdfcf9; color: #1b2524; text-align: center;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  transition: opacity 1.1s ease;
+}
+.skip.is-aiming { cursor: grabbing; }
+.skip.is-leaving { opacity: 0; pointer-events: none; }
+.skip__water, .skip__stone { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* 글자: 첫 화면과 같은 자리, 같은 글꼴 */
+.skip__text, .skip__count, .skip__result { position: absolute; right: 24px; left: 24px; pointer-events: none; transition: opacity 0.6s ease, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.skip__text { top: clamp(56px, 9vh, 96px); }
+.skip__title { font: 400 clamp(48px, 6.4vw, 88px)/1.1 "Cormorant Garamond", serif; letter-spacing: -0.02em; color: #3d4645; }
+.skip__lead { margin-top: 32px; font: 400 16px/1.7 "Pretendard", sans-serif; color: #566466; }
+.skip__count { top: clamp(40px, 7vh, 72px); font: 400 clamp(96px, 12vw, 168px)/1 "Cormorant Garamond", serif; font-variant-numeric: lining-nums; color: #3d4645; opacity: 0; }
+.skip__count.is-hit { animation: skip-hit 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes skip-hit { from { scale: 1.12; } to { scale: 1; } }
+.skip__result { top: 50%; opacity: 0; translate: 0 calc(-50% + 24px); }
+.skip__number { font: 400 clamp(120px, 15vw, 208px)/1 "Cormorant Garamond", serif; font-variant-numeric: lining-nums; color: #3d4645; }
+.skip__message { margin-top: 8px; font: 400 18px/1.7 "Pretendard", sans-serif; color: #566466; }
+.skip__buttons { display: flex; justify-content: center; gap: 16px; margin-top: 32px; }
+
+.skip[data-step="fly"] .skip__text, .skip[data-step="result"] .skip__text { opacity: 0; translate: 0 -16px; }
+.skip[data-step="fly"] .skip__count { opacity: 1; }
+.skip[data-step="result"] .skip__result { opacity: 1; translate: 0 -50%; transition-delay: 0.7s; }
+.skip__buttons { visibility: hidden; }
+.skip[data-step="result"] .skip__buttons { visibility: visible; pointer-events: auto; }
+
+/* 넘어갈 때는 글자가 먼저 사라져 첫 화면 글자와 겹치지 않게 함 */
+.skip.is-leaving :is(.skip__text, .skip__count, .skip__result, .skip__close) { opacity: 0; transition: opacity 0.25s ease; }
+
+.skip button.skip__button { min-height: 40px; padding: 8px 16px; border: 1px solid #a5aba9; border-radius: 20px; background: rgb(253 252 249 / 0.8); color: #1b2524; font: 400 14px/1.6 "Pretendard", sans-serif; }
+.skip button.skip__button:hover { background: #f3f0e9; }
+.skip button.skip__button--main { border-color: #1b2524; background: #1b2524; color: #fdfcf9; }
+.skip button.skip__button--main:hover { background: #3d4645; }
+.skip__close { position: absolute; right: 24px; bottom: 24px; }
+.skip[data-step="result"] .skip__close { display: none; }
+/* 키보드로 던질 때 쓰는 단추. 돌 자리에 겹쳐 두고 초점이 갈 때만 테두리가 보임 */
+.skip .skip__throw { position: absolute; top: 73%; left: 50%; width: 160px; height: 88px; border: 0; border-radius: 50%; background: none; translate: -50% -50%; cursor: inherit; }
+
+/* 게임 동안 첫 화면을 감춰 두었다가 파문과 함께 올라오게 함 */
+.header, .hero__name, .hero__title, .hero__lead, .ring { transition: opacity 1s ease, translate 1s cubic-bezier(0.22, 1, 0.36, 1); }
+.header, .hero__name { transition-delay: 0.35s; }
+.hero__title { transition-delay: 0.45s; }
+.hero__lead { transition-delay: 0.55s; }
+.ring { transition-delay: 0.65s; }
+.skip-wait :is(.header, .hero__name, .hero__title, .hero__lead, .ring) { opacity: 0; transition: none; }
+.skip-wait :is(.hero__name, .hero__title, .hero__lead) { translate: 0 24px; }
+.skip-wait .ring { translate: 0 56px; }

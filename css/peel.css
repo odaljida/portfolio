@@ -1,0 +1,6 @@
+/* UI Gallery 필름 벗기기 (js/peel.js와 짝) */
+.peel { position: fixed; inset: 0; z-index: 80; width: 100%; height: 100%; pointer-events: none; }
+.has-peel :is(.pick, .tile) { position: relative; transform: none; -webkit-user-drag: none; }
+.has-peel .tile { touch-action: pan-y; }
+/* 가만히 있을 때 작품 위에 붙어 있는 필름 */
+.film { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

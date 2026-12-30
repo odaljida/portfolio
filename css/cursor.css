@@ -1,0 +1,17 @@
+/* 조약돌 커서. 돌의 왼쪽 위 가장자리가 실제로 눌리는 자리 */
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --star: url("../assets/cursor/stone-60.png?v=9") 17 17, auto;
+    --star-link: url("../assets/cursor/stone-link-70.png?v=9") 20 20, pointer;
+  }
+  @supports (cursor: image-set(url("a.png?v=9") 1x) 0 0, auto) {
+    :root {
+      --star: image-set(url("../assets/cursor/stone-60.png?v=9") 1x, url("../assets/cursor/stone-120.png?v=9") 2x) 17 17, auto;
+      --star-link: image-set(url("../assets/cursor/stone-link-70.png?v=9") 1x, url("../assets/cursor/stone-link-140.png?v=9") 2x) 20 20, pointer;
+    }
+  }
+  html, body, .lightbox { cursor: var(--star); }
+  /* 누를 수 있는 곳에서는 조금 더 큰 조약돌 */
+  a, button, .ring__card, .intro, .gallery-preview__list, .gallery-preview__list.is-dragging,
+  .gallery-preview__button, .lightbox__close { cursor: var(--star-link); }
+}

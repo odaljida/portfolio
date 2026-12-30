@@ -1,0 +1,128 @@
+/* 피그마 "메인 1440 · 여백·회색 버전" 배치. style.css 다음에 불러옴.
+   --u: 1440px 화면에서 1px. 화면이 좁아지면 간격이 같은 비율로 줄어듦 */
+:root {
+  --u: clamp(0.72px, 0.069444vw, 1px);
+  --color-title: #333836;
+  --color-subtitle: #3c3f3f;
+  --color-text: #6f6a62;
+  --color-number: #595c57;
+  --color-line: rgb(128 125 117 / 0.45);
+  --color-muted: #4f524d;
+  --color-soft: #858887; /* 작은 글: 모두 14px, 연한 회색 */
+}
+
+/* 위쪽 메뉴: 아래 내용의 칸에 맞춘 자리 */
+.header__logo { font-family: var(--font-en); font-size: 24px; letter-spacing: -0.8px; line-height: 28px; }
+.header__list { font-size: 16px; }
+
+/* ↗ 화살표: 글꼴마다 굵기가 달라서 가는 선으로 직접 그림 */
+.header__item:last-child .header__link::after, .contact__link::after, .gallery-preview__more::after {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 4px; background: currentColor;
+  -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
+}
+:root { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' fill='none' stroke='%23000' stroke-width='.8'%3E%3Cpath d='M.6 7.4 7.4.6M2.6.6h4.8v4.8'/%3E%3C/svg%3E"); }
+
+/* 제목 */
+.section__title, .contact__title { font-size: 52px; font-weight: 500; letter-spacing: -1.2px; line-height: 56px; }
+
+/* 히어로 */
+.hero { padding: 0; }
+.hero__name { margin: 0; color: var(--color-title); border-color: rgb(27 37 36 / 0.85); font-size: 16px; letter-spacing: -0.55px; line-height: 24px; }
+.hero__title { font-size: min(9vw, calc(var(--u) * 80.53)); }
+.hero__accent { font-size: 1em; }
+.hero__lead { margin: 0; color: var(--color-soft); font-size: 14px; font-weight: 300; line-height: 28px; }
+
+/* About */
+.about { display: block; position: relative; margin: 0; padding: 0 var(--edge); }
+.about > .section__title, .projects > .section__title { padding: 0; border: 0; }
+.about__lead { margin: 0; color: var(--color-soft); font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 26px; }
+.about__object { margin: 0; pointer-events: none; }
+.about__stone { filter: none; }
+.about__heading { margin: 0; line-height: 0; }
+.about__heading img { width: 109px; height: 33px; }
+.about__list { display: block; }
+.strength, .strength:nth-child(n) { display: grid; grid-template-columns: 48px minmax(0, 1fr); min-height: 0; padding: 0; border: 0; }
+.strength__title { grid-area: 1 / 2; margin: 0; font-size: 17px; font-weight: 500; letter-spacing: 0; line-height: 25px; }
+.strength__text { grid-area: 2 / 2; margin-top: 12px; color: var(--color-soft); letter-spacing: 0; line-height: 25.2px; }
+.strength__number { grid-area: 1 / 1; margin: 0; padding: 1px 0 0; font-size: 24px; letter-spacing: -0.32px; line-height: 16px; }
+
+/* Projects */
+.projects { margin: 0; }
+.projects__list { --small: calc(var(--u) * 312); --large: calc(var(--u) * 504); min-height: calc(var(--large) + 185px); margin: 0 calc(var(--u) * -32); }
+.projects__list > li { padding: 0 calc(var(--u) * 32); }
+.projects__list > li:first-child { align-self: flex-end; }
+.projects__list > li:last-child { align-self: flex-start; }
+.project__image { background: linear-gradient(200deg, #d3d1cd, #aeadab); }
+.projects__list > li:nth-child(2) .project__image { background: linear-gradient(160deg, #c4c2bf, #9b9a98); }
+.projects__list > li:nth-child(3) .project__image { background: linear-gradient(200deg, #dad8d4, #bab8b5); }
+.project__title { margin-top: 16px; color: var(--color-title); font-family: var(--font-en); font-size: 28px; font-weight: 500; letter-spacing: -0.5px; line-height: 32px; }
+.project__type { margin-top: 4px; color: var(--color-soft); line-height: 24px; }
+.project__text { margin-top: 8px; max-width: none; color: var(--color-soft); font-size: 14px; letter-spacing: 0; line-height: 25.2px; }
+
+/* UI Gallery */
+.gallery-preview { margin: 0; }
+.gallery-preview__more { padding: 8px 0; color: var(--color-soft); font-size: 14px; line-height: 24px; }
+.gallery-preview__more:hover { color: var(--color-title); }
+/* 필름 안내: 필름이 실제로 붙어 있을 때만 보임 */
+.film-hint { display: none; margin: 16px 0 0; color: var(--color-soft); font-size: 14px; line-height: 24px; }
+.has-peel .film-hint { display: block; }
+.gallery-preview .film-hint { padding: 0 var(--edge); }
+.gallery-preview__list { gap: calc(var(--u) * 48); margin-top: calc(var(--u) * 40); }
+.gallery-preview__item { width: calc(var(--u) * 368); }
+.gallery__grid { gap: 64px 56px; margin-top: 56px; }
+
+/* Contact: 갤러리와 같은 세 칸 */
+.contact { display: block; min-height: 0; margin: 0; padding: 0 var(--edge) 34px; }
+.contact h2 { font-size: 32px; letter-spacing: -0.7px; line-height: 40px; text-align: center; }
+.contact__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 48); margin-top: 72px; }
+.contact__item { text-align: center; font-family: var(--font-en); font-size: 14px; line-height: 19px; }
+.contact__label { color: var(--color-soft); }
+.contact__link { display: inline-block; margin-top: 5px; color: var(--color-title); font-weight: 500; line-height: 39px; font-variant-numeric: oldstyle-nums; }
+.contact__link::after { margin-right: -12px; } /* 화살표를 빼고 글자끼리 가운데를 맞춤 */
+a.contact__link:hover, .contact__top:hover { text-decoration: underline; text-underline-offset: 4px; }
+.contact__bottom { display: flex; justify-content: space-between; margin-top: 83px; padding-top: 23px; border-top: 1px solid var(--color-line); color: var(--color-soft); font-family: var(--font-en); font-size: 14px; line-height: 20px; font-variant-numeric: oldstyle-nums; }
+.contact__top { color: inherit; font-size: inherit; }
+
+/* 물수제비도 같은 회색으로 */
+.skip__lead, .skip__message { color: var(--color-soft); font-size: 14px; }
+.skip__title, .skip__count, .skip__number { color: #4a4d4d; }
+.skip button.skip__button--main { border-color: #3c3f3f; background: #3c3f3f; }
+.skip button.skip__button--main:hover { background: #565958; }
+
+@media (min-width: 901px) {
+  .header__inner { display: grid; grid-template-columns: 392fr 808fr; }
+  .header__list { display: grid; grid-template-columns: minmax(0, 176fr) minmax(0, 184fr) minmax(0, 184fr) minmax(0, 205fr) minmax(0, 59fr); }
+  .header__list::before { display: none; }
+
+  .hero { display: flex; flex-direction: column; align-items: center; height: calc(var(--u) * 1308); padding-top: calc(var(--u) * 128); }
+  .hero__name { display: grid; place-items: center; width: 120px; height: 48px; padding: 0; }
+  .hero__title { margin-top: calc(var(--u) * 48); }
+  .hero__lead { margin-top: calc(var(--u) * 19); padding: 0; }
+  .ring { --card-w: calc(var(--u) * 220); width: 100%; margin-top: calc(var(--u) * 24); }
+
+  .about { min-height: calc(var(--u) * 1344); }
+  .about__lead { width: 685px; margin-top: calc(var(--u) * 46); }
+  /* 돌탑 높이를 01~03 글 높이에 맞춤: 사진 1240 가운데 돌은 58~1022 */
+  .about__body { position: relative; }
+  .about__object { position: absolute; top: calc(6px - 6.017%); left: calc(var(--u) * 128); height: calc((100% - 12px) * 1.2863); }
+  .about__stone { width: auto; height: 100%; max-width: none; }
+  .about__heading { margin: calc(var(--u) * 144) 0 0 calc(min(62.667%, 100% - 384px) + 55px); }
+  .about__list { width: 384px; margin: calc(var(--u) * 88) 0 0 min(62.667%, 100% - 384px); }
+  .strength + .strength { margin-top: calc(var(--u) * 120); }
+
+  .projects__list { margin-top: calc(var(--u) * 61); }
+  .projects__list > li:nth-child(2) { flex-grow: 1.6216; }
+  .gallery-preview { margin-top: calc(var(--u) * 320); }
+  .contact { margin-top: calc(var(--u) * 312); }
+}
+@media (min-width: 901px) and (max-width: 1300px) { .header__item:last-child { justify-self: end; } }
+@media (max-width: 1100px) { .projects__list { margin-inline: -16px; } .projects__list > li { padding: 0 16px; } }
+@media (max-width: 900px) { /* 좁은 창에서 겹치지 않을 정도만 */
+  .hero { padding: 56px 0; }
+  .hero__title, .hero__lead { margin-top: 24px; }
+  .about, .projects, .gallery-preview, .contact { margin-top: 128px; }
+  .about__lead, .about__object, .about__heading, .about__list, .projects__list { margin-top: 48px; }
+  .about__object { width: min(78%, 360px); }
+  .strength + .strength { margin-top: 48px; }
+}
+@media (max-width: 600px) { .contact__list { grid-template-columns: 1fr; } .projects__list > li:nth-child(n) { align-self: auto; } .wide { display: none; } }
